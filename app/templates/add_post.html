@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block title %}Додати пост{% endblock %}
+{% block title %}Add Post{% endblock %}
 
 {% block content %}
 <div class="card shadow-sm">
@@ -36,7 +36,6 @@
             <div class="mb-3">
                 {{ form.tags.label(class="form-label") }}
                 {{ form.tags(class="form-select", size=4) }}
-                <div class="form-text">Утримуйте Ctrl (або Cmd на Mac), щоб вибрати декілька тегів.</div>
             </div>
 
             <div class="form-check mb-3">

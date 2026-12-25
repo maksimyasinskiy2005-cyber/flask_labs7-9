@@ -62,3 +62,9 @@ git push -u origin lab8
 
 ## Lab 8
 ORM blog: `/`; Lab 7 catalog: `/catalog/`. Run `flask --app run db upgrade` before starting. The migration chain retains Lab 7 tables and adds blog tables. Reports are in `reports/`.
+
+## Lab 9
+Authentication extends Lab 8 without removing the catalog or migration history. Run `flask --app run db upgrade`, then `python run.py`. Register a new user for authentication; Lab 8 placeholder passwords are not valid login credentials. Run `python -m pytest` for authentication tests.
+
+## GitHub
+Create one empty repository, then run `git remote add origin YOUR_URL` and `git push -u origin --all`. Branches: main, lab7, lab8, lab9. Switch with `git switch lab7` (or lab8/lab9). Use a separate database backup when switching backward; newer schemas are not automatically downgraded. For a fresh database remove the local instance database only if its data is disposable.

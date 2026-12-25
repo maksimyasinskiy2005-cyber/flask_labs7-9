@@ -10,7 +10,7 @@
 
         <ul class="list-unstyled mt-3">
             <li><strong>Category:</strong> {{ post.category }}</li>
-            <li><strong>Author:</strong> {{ post.user }}</li>
+            <li><strong>Author:</strong> {{ post.user.username }} ({{ post.user.email }})</li>
             <li><strong>Дата публікації:</strong> {{ post.publish_date.strftime('%Y-%m-%d %H:%M:%S') }}</li>
             <li class="mt-2">
                 <strong>Tags:</strong>

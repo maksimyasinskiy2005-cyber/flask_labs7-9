@@ -1,4 +1,5 @@
 from flask import Blueprint, render_template, redirect, url_for, flash
+from flask_login import current_user, login_required
 from sqlalchemy import select
 from sqlalchemy.orm import joinedload, selectinload
 from app import db
@@ -20,8 +21,11 @@ def index():
 
 
 @post_bp.route("/add_post", methods=["GET", "POST"])
+@login_required
 def add_post():
     form = PostForm()
+    if not form.is_submitted() and current_user.is_authenticated:
+        form.author_id.data = current_user.id
 
     if form.validate_on_submit():
         selected_tags = []
@@ -36,7 +40,7 @@ def add_post():
             is_active=form.is_active.data,
             publish_date=form.publish_date.data,
             category=form.category.data,
-            user_id=form.author_id.data,
+            user_id=current_user.id,
             tags=selected_tags,
         )
         db.session.add(new_post)
