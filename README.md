@@ -59,3 +59,6 @@ git push -u origin lab8
 ```
 Для lab9 аналогічно: `git switch lab8`, `git switch -c lab9`.
 Номери lab8 і lab9 припускають, що наступні завдання мають саме ці номери.
+
+## Lab 8
+ORM blog: `/`; Lab 7 catalog: `/catalog/`. Run `flask --app run db upgrade` before starting. The migration chain retains Lab 7 tables and adds blog tables. Reports are in `reports/`.
